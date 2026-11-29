@@ -1,0 +1,14 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@forge/api": ["./fakes/api.ts"],
+      "@forge/kvs": ["./fakes/kvs.ts"],
+      "@forge/teamwork-graph": ["./fakes/teamwork-graph.ts"]
+    }
+  },
+  "include": ["./**/*", "../src/**/*"]
+}

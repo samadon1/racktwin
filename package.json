@@ -1,0 +1,38 @@
+{
+  "name": "racktwin",
+  "version": "1.0.0",
+  "description": "RackTwin: Physical-to-Cloud Blast-Radius Twin for AI Data Centers & Critical Infrastructure (Codegeist 2026)",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build:ui": "npm --prefix static/dashboard run build",
+    "dev:ui": "npm --prefix static/dashboard run dev",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests/tsconfig.json",
+    "test": "tsx --tsconfig tests/tsconfig.json --test tests/*.test.ts",
+    "validate:manifest": "node scripts/validate-manifest.mjs",
+    "check": "npm run typecheck && npm test && npm run validate:manifest && npm run build:ui && npm run lint:forge && npm run check:bundle",
+    "postinstall": "npm --prefix static/dashboard install",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "bench": "tsx scripts/bench.ts",
+    "lint:forge": "node scripts/forge-lint.cjs",
+    "forge": "npx -y -p node@22 -p @forge/cli forge",
+    "deploy": "bash scripts/deploy.sh"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/kvs": "^2.1.3",
+    "@forge/resolver": "^2.0.2",
+    "@forge/teamwork-graph": "^5.4.1"
+  },
+  "devDependencies": {
+    "@forge/lint": "^6.4.1",
+    "@forge/manifest": "^13.9.1",
+    "@types/node": "^22.10.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.8.2",
+    "yaml": "^2.9.1"
+  }
+}

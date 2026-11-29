@@ -1,0 +1,39 @@
+# Blocks a deploy job unless RackTwin says the target racks are safe right now.
+# Repository secrets: RACKTWIN_GATE_URL and RACKTWIN_TOKEN, both from the Agents tab of the
+# RackTwin Command Center (Pipelines, Create pipeline token).
+name: deploy
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Rack or zone, for example RACK-B4 or ZONE-B
+        required: true
+      power_kw:
+        description: Extra power the workload draws, in kW
+        default: '12'
+
+jobs:
+  racktwin-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask RackTwin
+        env:
+          RACKTWIN_GATE_URL: ${{ secrets.RACKTWIN_GATE_URL }}
+          RACKTWIN_TOKEN: ${{ secrets.RACKTWIN_TOKEN }}
+          TARGET: ${{ inputs.target }}
+          POWER_KW: ${{ inputs.power_kw }}
+        run: |
+          body=$(jq -n --arg t "$TARGET" --arg w "$GITHUB_REPOSITORY@$GITHUB_SHA" --argjson p "$POWER_KW" \
+            '{targetRackOrZone: $t, workloadName: $w, additionalPowerKw: $p}')
+          # No answer is not permission: a failed call leaves `answer` empty and the check fails.
+          answer=$(curl -sS --max-time 20 -X POST "$RACKTWIN_GATE_URL" \
+            -H "Authorization: Bearer $RACKTWIN_TOKEN" -d "$body" || true)
+          echo "$answer" | jq . || true
+          echo "$answer" | jq -r '"### RackTwin: \(.verdict) (\(.shipConfidenceScore))\n\(.summary // .error)"' >> "$GITHUB_STEP_SUMMARY" || true
+          test "$(echo "$answer" | jq -r '.safeToDeploy' 2>/dev/null)" = "true"
+
+  deploy:
+    needs: racktwin-gate
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deploy to ${{ inputs.target }} goes here."

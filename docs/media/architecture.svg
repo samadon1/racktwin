@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5d7a"/></marker>
+<style>.t{fill:#e6edf7;font-size:15px;font-weight:600}.s{fill:#8fa0ba;font-size:12.5px}.h{fill:#64748b;font-size:11.5px;font-weight:600;letter-spacing:1.6px}.big{fill:#e6edf7;font-size:22px;font-weight:700}.m{fill:#5eead4;font-size:12px;font-family:ui-monospace,Menlo,monospace}</style></defs>
+<rect width="1280" height="720" fill="#0a101c"/>
+<text x="40" y="52" class="big">RackTwin architecture</text>
+<text x="40" y="76" class="s">One engine, one set of tools. People, agents and pipelines all get the same verdict.</text>
+<text x="40" y="126" class="h">WHO ASKS</text>
+<text x="470" y="126" class="h">FORGE APP</text>
+<text x="940" y="126" class="h">ATLASSIAN PLATFORM</text>
+<rect x="40" y="146" width="300" height="96" rx="10" fill="#111a2b" stroke="#263349"/><rect x="40" y="156" width="3" height="76" rx="1.5" fill="#60a5fa"/><text x="58" y="174" class="t">People in Jira</text><text x="58" y="194" class="s">Command Center and issue panel</text><text x="58" y="211" class="s">jira:projectPage, jira:issuePanel</text>
+<rect x="40" y="266" width="300" height="96" rx="10" fill="#111a2b" stroke="#263349"/><rect x="40" y="276" width="3" height="76" rx="1.5" fill="#60a5fa"/><text x="58" y="294" class="t">People in Confluence</text><text x="58" y="314" class="s">Live status card in runbooks</text><text x="58" y="331" class="s">macro</text>
+<rect x="40" y="386" width="300" height="96" rx="10" fill="#111a2b" stroke="#263349"/><rect x="40" y="396" width="3" height="76" rx="1.5" fill="#c084fc"/><text x="58" y="414" class="t">Rovo Chat</text><text x="58" y="434" class="s">RackTwin Commander</text><text x="58" y="451" class="s">rovo:agent</text>
+<rect x="40" y="506" width="300" height="96" rx="10" fill="#111a2b" stroke="#263349"/><rect x="40" y="516" width="3" height="76" rx="1.5" fill="#c084fc"/><text x="58" y="534" class="t">Coding agents and CI</text><text x="58" y="554" class="s">Claude Code, Cursor, CI pipelines</text><text x="58" y="571" class="s">rovo:mcp, webtrigger</text>
+<rect x="450" y="140" width="380" height="530" rx="14" fill="#0d1524" stroke="#1e2a40"/>
+<rect x="470" y="160" width="340" height="80" rx="10" fill="#111a2b" stroke="#263349"/><rect x="470" y="170" width="3" height="60" rx="1.5" fill="#60a5fa"/><text x="488" y="188" class="t">UI resolver</text><text x="488" y="208" class="s">Custom UI bridge calls, fault injection, seeding</text>
+<rect x="470" y="416" width="340" height="110" rx="10" fill="#111a2b" stroke="#263349"/><rect x="470" y="426" width="3" height="90" rx="1.5" fill="#c084fc"/><text x="488" y="444" class="t">Five shared actions</text><text x="488" y="464" class="s">verify-deployment-window, check-rack-blast-radius,</text><text x="488" y="481" class="s">get-facility-telemetry, create-maintenance-hold,</text><text x="488" y="498" class="s">release-maintenance-hold</text>
+<rect x="470" y="266" width="340" height="124" rx="10" fill="#0f1f24" stroke="#263349"/><rect x="470" y="276" width="3" height="104" rx="1.5" fill="#5eead4"/><text x="488" y="294" class="t">Deterministic engine</text><text x="488" y="314" class="s">Heat balance per cooling zone</text><text x="488" y="331" class="s">Load flow per power bus, 80% continuous limit</text><text x="488" y="348" class="s">Thermal timing: minutes to throttle and trip</text><text x="488" y="365" class="s">N-1 ranking, score ledger, fail-closed gate</text>
+<rect x="470" y="552" width="340" height="98" rx="10" fill="#111a2b" stroke="#263349"/><rect x="470" y="562" width="3" height="78" rx="1.5" fill="#fbbf24"/><text x="488" y="580" class="t">Graph connector</text><text x="488" y="600" class="s">Maps DCIM advisories to atlassian:work-item</text><text x="488" y="617" class="s">and atlassian:document. graph:connector</text>
+<rect x="940" y="146" width="300" height="90" rx="10" fill="#111a2b" stroke="#263349"/><rect x="940" y="156" width="3" height="70" rx="1.5" fill="#5eead4"/><text x="958" y="174" class="t">Forge storage</text><text x="958" y="194" class="s">Hall state, faults, active holds</text>
+<rect x="940" y="266" width="300" height="104" rx="10" fill="#111a2b" stroke="#263349"/><rect x="940" y="276" width="3" height="84" rx="1.5" fill="#60a5fa"/><text x="958" y="294" class="t">Jira</text><text x="958" y="314" class="s">Maintenance, incident and release issues</text><text x="958" y="331" class="s">Hold issues and release comments</text>
+<rect x="940" y="396" width="300" height="84" rx="10" fill="#111a2b" stroke="#263349"/><rect x="940" y="406" width="3" height="64" rx="1.5" fill="#60a5fa"/><text x="958" y="424" class="t">Confluence</text><text x="958" y="444" class="s">OEM runbook pages</text>
+<rect x="940" y="506" width="300" height="104" rx="10" fill="#111a2b" stroke="#263349"/><rect x="940" y="516" width="3" height="84" rx="1.5" fill="#fbbf24"/><text x="958" y="534" class="t">Teamwork Graph</text><text x="958" y="554" class="s">Advisories next to issues and pages</text><text x="958" y="571" class="s">Read back through the graph API</text>
+<path d="M340 194 C404.0 194,404.0 200,468 200" fill="none" stroke="#4b5d7a" stroke-width="1.5"/><path d="M468.0 200.0l-9 -4.5v9z" fill="#4b5d7a"/>
+<path d="M340 314 C404.0 314,404.0 214,468 214" fill="none" stroke="#4b5d7a" stroke-width="1.5"/><path d="M468.0 214.0l-9 -4.5v9z" fill="#4b5d7a"/>
+<path d="M340 434 C404.0 434,404.0 462,468 462" fill="none" stroke="#4b5d7a" stroke-width="1.5"/><path d="M468.0 462.0l-9 -4.5v9z" fill="#4b5d7a"/>
+<path d="M340 554 C404.0 554,404.0 482,468 482" fill="none" stroke="#4b5d7a" stroke-width="1.5"/><path d="M468.0 482.0l-9 -4.5v9z" fill="#4b5d7a"/>
+<path d="M640 240V264" stroke="#4b5d7a" stroke-width="1.5"/><path d="M640 266l-4.5 -9h9z" fill="#4b5d7a"/>
+<path d="M640 416V392" stroke="#4b5d7a" stroke-width="1.5"/><path d="M640 390l-4.5 9h9z" fill="#4b5d7a"/>
+<path d="M810 190 C874.0 190,874.0 190,938 190" fill="none" stroke="#4b5d7a" stroke-width="1.5"/><path d="M938.0 190.0l-9 -4.5v9z" fill="#4b5d7a"/>
+<path d="M810 450 C874.0 450,874.0 310,938 310" fill="none" stroke="#4b5d7a" stroke-width="1.5"/><path d="M938.0 310.0l-9 -4.5v9z" fill="#4b5d7a"/>
+<path d="M810 214 C874.0 214,874.0 430,938 430" fill="none" stroke="#4b5d7a" stroke-width="1.5"/><path d="M938.0 430.0l-9 -4.5v9z" fill="#4b5d7a"/>
+<path d="M810 600 C874.0 600,874.0 560,938 560" fill="none" stroke="#4b5d7a" stroke-width="1.5"/><path d="M938.0 560.0l-9 -4.5v9z" fill="#4b5d7a"/>
+<path d="M938 580 C875.0 580,875.0 500,812 500" fill="none" stroke="#4b5d7a" stroke-width="1.5" stroke-dasharray="5 5"/><path d="M812.0 500.0l9 -4.5v9z" fill="#4b5d7a"/>
+<text x="40" y="690" class="s">Solid lines are calls and writes. The dashed line is the gate reading advisories back.</text>
+</svg>

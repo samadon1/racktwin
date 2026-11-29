@@ -1,0 +1,12 @@
+node_modules/
+static/dashboard/node_modules/
+static/dashboard/dist/
+dist/
+.env
+.env.*
+.DS_Store
+*.log
+*.tsbuildinfo
+
+# Internal planning brief: has personal details, not for the public repo
+RACKTWIN_BRIEF.md

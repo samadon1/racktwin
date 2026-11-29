@@ -1,0 +1,31 @@
+# Blocks a deployment step unless RackTwin says the target racks are safe right now.
+# Repository variables: RACKTWIN_GATE_URL and RACKTWIN_TOKEN (secured), both from the Agents tab
+# of the RackTwin Command Center. TARGET is the rack or zone, for example ZONE-B.
+image: alpine:3.20
+
+pipelines:
+  custom:
+    deploy-to-racks:
+      - variables:
+          - name: TARGET
+            default: ZONE-B
+          - name: POWER_KW
+            default: '12'
+      - step:
+          name: RackTwin gate
+          script:
+            - apk add --no-cache curl jq
+            - >
+              body=$(jq -n --arg t "$TARGET" --arg w "$BITBUCKET_REPO_SLUG@$BITBUCKET_COMMIT"
+              --argjson p "$POWER_KW" '{targetRackOrZone: $t, workloadName: $w, additionalPowerKw: $p}')
+            # No answer is not permission: a failed call leaves `answer` empty and the test fails.
+            - >
+              answer=$(curl -sS --max-time 20 -X POST "$RACKTWIN_GATE_URL"
+              -H "Authorization: Bearer $RACKTWIN_TOKEN" -d "$body" || true)
+            - echo "$answer" | jq . || true
+            - test "$(echo "$answer" | jq -r '.safeToDeploy' 2>/dev/null)" = "true"
+      - step:
+          name: Deploy
+          deployment: production
+          script:
+            - echo "Deploy to $TARGET goes here."
