@@ -158,7 +158,7 @@ Then, in order:
 3. **Confluence.** Edit a page, type `/RackTwin`, insert **RackTwin Facility Status**.
 4. **Teamwork Graph.** In Atlassian Administration, go to Apps, Sites, your site, Connected apps, View app details on RackTwin, Connections, and connect the connector. RackTwin ingests the advisories as soon as the connection is created. Until then the UI says "not connected" instead of claiming a sync.
 5. **MCP.** In the same admin screen, turn on the tools under Tools. Then follow [SKILL.md](./SKILL.md).
-6. **Issue panel.** Open one of the seeded issues. The **RackTwin impact** panel is on the issue view.
+6. **Issue panel.** Open one of the seeded issues, click the apps button under the issue title and choose **RackTwin impact**. The panel then stays on the issue view.
 7. **Pipelines.** In the Command Center, open **Agents** in the menu on the right and click **Create pipeline token**. Copy the URL and token into your CI secrets and use a file from [examples/](./examples).
 
 ### Two things to know before the first deploy

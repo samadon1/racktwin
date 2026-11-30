@@ -46,7 +46,7 @@ Open **Deploy gate** from the menu on the right.
 
 ## 5. Look at an issue
 
-Open the seeded issue "CRAC-02 coolant pump seal replacement" in Jira. The **RackTwin impact** panel on the issue says what starting that work now would do: score 34, four racks, and the minutes each has before it throttles.
+Open the seeded issue "CRAC-02 coolant pump seal replacement" in Jira. The first time, Jira keeps app panels behind a button: click the **apps** button (the small grid icon beside the + under the issue title) and choose **RackTwin impact**. The panel on the issue says what starting that work now would do: score 34, four racks, and the minutes each has before it throttles.
 
 Click **Hold deployments while CRAC-02 is worked on**. The issue itself becomes the hold: no second issue is created, a comment is added, and the gate locks for Zone B. Click **Release hold** to undo it.
 
