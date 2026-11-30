@@ -3,6 +3,8 @@
 **A deployment gate that knows what the building is doing.**
 Built on Atlassian Forge, Rovo agents, Atlassian MCP and Teamwork Graph for Codegeist 2026.
 
+[Watch the demo video](https://www.youtube.com/watch?v=lgQ6-afP_j8) (2:49).
+
 ![RackTwin with CRAC-02 offline: Zone B racks heading into thermal throttling](./docs/media/crac-02-offline.jpg)
 
 ![Walkthrough: CRAC-02 goes offline, Zone B heats up, the gate closes](./docs/media/walkthrough.gif)
@@ -120,6 +122,10 @@ That runs six things, none of which needs a login:
 - **Forge lint.** Atlassian's own client-side lint rules from `@forge/lint`, run without a login. It parses every backend source file and catches manifest rules the schema does not express (it found three function keys over the 23 character limit). It also checks that every Jira and Confluence call in the code has its scope in the manifest: with a scope removed it names the call and the missing scope. It fails if it could not parse the files, so it cannot pass without having looked. The server-side half of `forge lint` still needs a login.
 
 `npm run bench` times the engine. On a laptop a full blast radius with the N-1 ranking takes about 0.16 ms and a gate decision about 0.36 ms.
+
+## Install on your own site
+
+The quickest way to try the real app is the [installation link](https://developer.atlassian.com/console/install/c4855a9d-77f8-48df-93e3-76da16360ef0?signature=AYABeKNmyoLuczfzYzGLf%2FpzerIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBt2cUuCWU5xH744HDqMOF1wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDJmB5rSrZ%2BLBKdbbLQIBEIA7e%2BgwPlDqnKWPwYyrU4zZdvrZG34jqLPaNIkIQHvrsCMo7%2B3kQmeUhwtiXRtpxVwqQJxN5zoBrvHv3UUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFet32kIM8SJIuuUrQJkIycAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMJwc64uPoz46CKH6UAgEQgDtGj823Gyix0bqYoOrPd7CAuWgxQhq8nm35I7iTYyzV0nDmKoQXDkqMq3elhkkdO3QwhCa8hBknvrmmWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAbs2Htz3IuJ2T80Q5TZ6i7QAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzOOwo3dYOroFXGdtQCARCAO7F8xkoZ%2FrBObMHLTunwytZvU4xIq%2F5kPcip9Z2LTVdlb1yC4thnVAs0EqEL3LKkVEt5tEm7vKZiTjnjAgAAAAAMAAAQAAAAAAAAAAAAAAAAAHE7moXeOacuqJkkmNYRgSf%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKIP%2BTtujXkW11l4Hs7aAhISmlfuKtkTkrHsv1x%2BFo3QjaQIm66Z3%2BnGUdV7bWLMjofEnb3BdAAfOX13QIT8%2B7jNUg%3D&product=jira&product=confluence). Install on Jira first, then on Confluence, then follow the [judge test guide](./docs/JUDGE_GUIDE.md).
 
 ## Deploy to an Atlassian site
 
