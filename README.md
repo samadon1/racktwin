@@ -3,7 +3,7 @@
 **A deployment gate that knows what the building is doing.**
 Built on Atlassian Forge, Rovo agents, Atlassian MCP and Teamwork Graph for Codegeist 2026.
 
-[Watch the demo video](https://www.youtube.com/watch?v=lgQ6-afP_j8) (2:49).
+[Watch the demo video](https://www.youtube.com/watch?v=lgQ8H6YAN5M) (2:49).
 
 ![RackTwin inside Jira with CRAC-02 offline: Zone B racks heading into thermal throttling](./docs/media/crac-02-offline.jpg)
 
