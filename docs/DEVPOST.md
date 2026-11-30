@@ -27,7 +27,7 @@ A live 3D twin of your AI data center inside Jira. It stops people, Rovo agents 
 | Technological implementation | A physics engine with N-1 analysis, 12 Forge modules sharing one set of functions, a hand-written WebGL2 renderer, 93 tests, a gate that fails closed |
 | Design | One coherent product across five surfaces: Jira project page, Jira issue, Confluence page, agent chat and CI pipeline. Same verdict everywhere |
 | Potential impact | Prevents the most expensive kind of outage, thermal shutdown of GPU racks, at the moment it is cheapest to prevent: before the deploy |
-| Innovation | The first time the physical state of a building becomes a deploy gate that an AI agent must pass, inside the tools both teams already use |
+| Innovation | The physical state of a building becomes a deploy gate that an AI agent must pass, inside the tools both teams already use |
 | Presentation | A 2:49 video of the real production app, a twelve minute judge guide, and a public repository anyone can run in two minutes |
 
 ## Inspiration
