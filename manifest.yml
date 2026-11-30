@@ -239,5 +239,13 @@ permissions:
 
 app:
   id: ari:cloud:ecosystem::app/c4855a9d-77f8-48df-93e3-76da16360ef0
+  # One installation, and one Forge storage, shared by Jira and Confluence.
+  # Without this block each product gets its own storage, and the Confluence
+  # status card would never see a fault injected from Jira.
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
   runtime:
     name: nodejs22.x

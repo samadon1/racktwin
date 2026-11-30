@@ -88,6 +88,8 @@ RackTwin models a data center hall next to the Jira and Confluence work tied to 
 | --- | --- |
 | Production install | Live on an Atlassian site, installable from the link in this submission |
 | Verified on the live site | Command Center in Jira, seeding of real issues and runbooks, fault scenarios, hold created and released as real Jira issues, impact panel on the issue, status card in Confluence, Teamwork Graph connector connected with three advisories ingested, MCP tools enabled |
+| A real coding agent, live | Claude Code, connected through Atlassian MCP, asked the production gate before deploying 12 kW onto RACK-B4 during the CRAC-02 fault. It got `HOLD_DEPLOY` with the reasons and the real Jira issue keys, and refused to deploy |
+| One state on every surface | With CRAC-02 offline in Jira, the Confluence runbook card on the live site shows 34, HOLD DEPLOY and "Do not proceed" |
 | Automated tests | 93, covering the engine, every tool, seeding, holds, the issue panel, the pipeline gate and graph sync |
 | Engine: full blast radius with N-1 ranking | 0.16 ms median |
 | Engine: deploy gate decision | 0.36 ms median |
@@ -102,6 +104,8 @@ Timings are from `npm run bench` on a laptop. The tests run the real handlers ag
 **Keeping it honest.** An early version showed a redundancy badge the hall had not earned: the total load was more than one power bus could carry, and the screen still said N+1. Fixing the model meant the demo story had to come from the physics. The hall now has exactly one failure it cannot survive, and the score, the gate and the agent all agree on which.
 
 **Two modules in preview.** `rovo:mcp` and `graph:connector` are new and their documentation is still moving. I wrote a validator that checks the manifest against the schema Atlassian ships in `@forge/manifest`, so a bad manifest fails in seconds on a laptop. Several Teamwork Graph rules only showed up on a live site, and each one is now handled and tested.
+
+**One store for two products.** Testing on the live site showed the Confluence card still saying "clear to ship" during a fault injected from Jira. Forge had given the app two installations with two separate stores. Declaring Jira as the required product and Confluence as an optional one in the manifest gives one installation and one store, and the card now follows the hall. It is the bug this app exists to prevent, and finding it took a real site, not a test double.
 
 **Not claiming what did not happen.** Teamwork Graph ingestion needs an admin to connect the connector first. Until then the app says "not connected". Sample Jira links are labelled as samples until the site is seeded. If Jira refuses a hold issue, the gate still locks and the message says why.
 
