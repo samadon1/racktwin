@@ -148,7 +148,7 @@ forge lint                     # the full lint, including the server-side rules
 npm run check
 forge deploy
 forge install --product jira
-forge install --product confluence --upgrade
+forge install --product confluence   # connects Confluence to the same installation
 ```
 
 Then, in order:
