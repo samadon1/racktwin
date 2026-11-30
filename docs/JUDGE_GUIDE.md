@@ -14,9 +14,9 @@ Use the [installation link](https://developer.atlassian.com/console/install/c485
 
 ## 2. Open the Command Center and seed it
 
-Open any Jira project, then **RackTwin Command Center** in the project sidebar.
+Open any Jira project, then the **RackTwin Command Center** tab in the row of tabs at the top of the project (next to Board, Timeline and Reports).
 
-You should see a 3D hall with eight racks, three cooling units and two power buses, a Ship Confidence of **94** and a green **SHIP**. The badge in the top bar says `LIVE · NOT SEEDED`.
+You should see a 3D hall with eight racks, three cooling units and two power buses, a Ship Confidence of **94** and a **CLEAR TO SHIP** badge. The badge in the top bar says `LIVE · NOT SEEDED`.
 
 Click **Seed demo data**. In a few seconds the badge changes to `LIVE` with your project key. RackTwin has created four Jira issues in that project and two runbook pages in your first Confluence space. Every issue and runbook link in the app now opens the real thing. Clicking the button again creates nothing.
 
@@ -37,7 +37,7 @@ Click **Nominal**. The white card now names the weakest point; click it to open 
 
 Open **Deploy gate** from the menu on the right.
 
-1. Target `ZONE-A`, 12 kW: **SHIP**.
+1. Target `ZONE-A`, 12 kW: **CLEAR TO SHIP**.
 2. Drag the power slider to 60 kW: **HOLD DEPLOY**. With that much extra load, one power bus could no longer carry the hall alone, so power redundancy would be gone.
 3. Set the target to `ZONE-B`, power back to 12 kW, and **Expected runtime** to 8 hours: **HOLD DEPLOY**. Nothing is broken, but the CRAC-02 pump repair is planned six hours from now and the job would still be running. At 4 hours the same job is not blocked: it gets only a caution about the open advisories on Zone B. Set the runtime back to "Right now only".
 4. Click **CRAC-02 offline**, then **Create Jira hold** in the white card. A real Jira issue is created and the hold appears in that card.

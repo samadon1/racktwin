@@ -1,7 +1,7 @@
 {
   "name": "racktwin",
   "version": "1.0.0",
-  "description": "RackTwin: Physical-to-Cloud Blast-Radius Twin for AI Data Centers & Critical Infrastructure (Codegeist 2026)",
+  "description": "RackTwin: a deployment gate that knows what the building is doing. Atlassian Forge app for Jira and Confluence (Codegeist 2026)",
   "license": "MIT",
   "private": true,
   "scripts": {
@@ -34,5 +34,9 @@
     "tsx": "^4.23.15",
     "typescript": "^5.8.2",
     "yaml": "^2.9.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/samadon1/racktwin.git"
   }
 }

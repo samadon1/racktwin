@@ -16,7 +16,7 @@ A live 3D twin of your AI data center inside Jira. It stops people, Rovo agents 
 
 **RackTwin is a deployment gate that knows what the building is doing.** It is a complete, installable Forge app that puts a live 3D twin of a data center hall inside Jira and Confluence, and gives people, Rovo agents, coding agents and CI pipelines one shared answer to one question: is it safe to deploy this, here, right now?
 
-- **Live today.** Deployed to production and installable from the link in this submission. Everything in the video is the real app.
+- **Live today.** Deployed to production and installable from the link in this submission. The video shows the real app, with no mockups.
 - **Eight Forge module types, twelve modules, one engine.** Jira project page, Jira issue panel, Confluence macro, Rovo agent, Atlassian MCP server, five shared actions, a web trigger for pipelines, and a Teamwork Graph connector.
 - **Real work in real products.** It creates and releases real Jira issues, writes real Confluence pages, and ingests real objects into Teamwork Graph.
 - **Not a wrapper and not a script.** A deterministic physics engine computes every number: heat balance, thermal runway, power load flow and N-1 failure analysis. Take any unit out of service, in any combination, and the hall is recomputed.

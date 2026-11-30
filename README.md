@@ -5,7 +5,7 @@ Built on Atlassian Forge, Rovo agents, Atlassian MCP and Teamwork Graph for Code
 
 [Watch the demo video](https://www.youtube.com/watch?v=lgQ6-afP_j8) (2:49).
 
-![RackTwin with CRAC-02 offline: Zone B racks heading into thermal throttling](./docs/media/crac-02-offline.jpg)
+![RackTwin inside Jira with CRAC-02 offline: Zone B racks heading into thermal throttling](./docs/media/crac-02-offline.jpg)
 
 ![Walkthrough: CRAC-02 goes offline, Zone B heats up, the gate closes](./docs/media/walkthrough.gif)
 
@@ -13,7 +13,7 @@ Built on Atlassian Forge, Rovo agents, Atlassian MCP and Teamwork Graph for Code
 
 In an AI data center, the facilities team tracks cooling and power maintenance in Jira and keeps OEM procedures in Confluence. The software team, and now their coding agents, ship GPU workloads from a different set of tools. Neither side sees the other.
 
-So a technician isolates a cooling unit for a pump seal replacement at the same moment a release pipeline schedules a training job onto the racks that unit was cooling. Ten minutes later the GPUs throttle. Nobody did anything wrong. The two halves of the picture were never in the same place.
+So a technician isolates a cooling unit for a pump seal replacement at the same moment a release pipeline schedules a training job onto the racks that unit was cooling. Minutes later the GPUs throttle. Nobody did anything wrong. The two halves of the picture were never in the same place.
 
 ## What RackTwin does
 
@@ -29,7 +29,7 @@ RackTwin puts the physical hall and the software work in one model, inside Jira 
 
 ![Thermal view of the same fault](./docs/media/thermal-view.jpg)
 
-![The impact panel on a Jira maintenance issue](./docs/media/issue-panel.png)
+![The impact panel on a Jira maintenance issue](./docs/media/issue-panel.jpg)
 
 ## How it uses the Atlassian platform
 
@@ -153,7 +153,7 @@ forge install --product confluence --upgrade
 
 Then, in order:
 
-1. **Jira.** Open a project, then **RackTwin Command Center** in the project sidebar. Click **Seed demo data**. This creates four real Jira issues and two Confluence runbook pages, and every link in RackTwin now opens them.
+1. **Jira.** Open a project, then the **RackTwin Command Center** tab at the top of the project. Click **Seed demo data**. This creates four real Jira issues and two Confluence runbook pages, and every link in RackTwin now opens them.
 2. **Rovo.** Open Rovo Chat, choose **RackTwin Commander**, and use a conversation starter.
 3. **Confluence.** Edit a page, type `/RackTwin`, insert **RackTwin Facility Status**.
 4. **Teamwork Graph.** In Atlassian Administration, go to Apps, Sites, your site, Connected apps, View app details on RackTwin, Connections, and connect the connector. RackTwin ingests the advisories as soon as the connection is created. Until then the UI says "not connected" instead of claiming a sync.
@@ -218,7 +218,7 @@ static/dashboard/          React Custom UI. Imports the engine from src/ directl
 tests/                     93 tests. tests/fakes is an in-memory Atlassian site for the handler tests
 scripts/                   Manifest validator, Forge lint, bundle check, engine benchmark
 examples/                  GitHub Actions and Bitbucket Pipelines steps that call the gate
-docs/                      Judge test guide, demo script, Devpost draft, architecture diagram
+docs/                      Judge test guide, Devpost writeup, privacy policy, architecture diagram
 ```
 
 The UI and the backend import the same engine source, so the preview in a browser and the app in Jira cannot drift apart.
