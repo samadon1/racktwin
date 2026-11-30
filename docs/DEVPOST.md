@@ -90,6 +90,7 @@ RackTwin models a data center hall next to the Jira and Confluence work tied to 
 | Verified on the live site | Command Center in Jira, seeding of real issues and runbooks, fault scenarios, hold created and released as real Jira issues, impact panel on the issue, status card in Confluence, Teamwork Graph connector connected with three advisories ingested, MCP tools enabled |
 | Fresh install from the link | Installed on a second, brand new Atlassian site through the installation link, exactly as a judge would. Install, seeding of real issues, fault, hold created and released as a real Jira issue, and the issue panel all worked first time |
 | A real coding agent, live | Claude Code, connected through Atlassian MCP, asked the production gate before deploying 12 kW onto RACK-B4 during the CRAC-02 fault. It got `HOLD_DEPLOY` with the reasons and the real Jira issue keys, and refused to deploy |
+| The pipeline gate, live | One HTTPS POST with a bearer token to the production gate returned `CAUTION` for 12 kW on RACK-B4, citing the two open hardware advisories. With no token or a wrong one it answers 401 and `HOLD_DEPLOY` |
 | One state on every surface | With CRAC-02 offline in Jira, the Confluence runbook card on the live site shows 34, HOLD DEPLOY and "Do not proceed" |
 | Automated tests | 93, covering the engine, every tool, seeding, holds, the issue panel, the pipeline gate and graph sync |
 | Engine: full blast radius with N-1 ranking | 0.16 ms median |
